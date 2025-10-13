@@ -9,6 +9,7 @@ Modern React template with Biome (fast linter & formatter), TypeScript strict mo
 - 🎨 **Biome** - Ultra-fast linter & formatter (ESLint + Prettier 대체)
 - 💅 **Tailwind CSS v4** - Utility-first CSS framework
 - 🔗 **Path Alias** - `@/` 경로로 간편한 import
+- 🧪 **Vitest** - 빠른 유닛 테스트 (Jest 대체)
 - 🔒 **TypeScript Strict Mode** - Type safety 최대화
 - ♿️ **A11y Rules** - 웹 접근성 준수
 - 📝 **Naming Convention** - 코드 일관성 강제
@@ -56,15 +57,21 @@ pnpm preview
 ## 🛠️ Scripts
 
 ```bash
-# Lint 체크 (수정 안 함)
-pnpm lint
+# 개발
+pnpm dev          # 개발 서버 실행
+pnpm build        # 프로덕션 빌드
+pnpm preview      # 빌드 결과 미리보기
 
-# Lint + Format 자동 수정 (추천! ⭐)
-pnpm fix
+# 코드 품질
+pnpm lint         # Lint 체크 (수정 안 함)
+pnpm fix          # Lint + Format 자동 수정 (추천! ⭐)
+pnpm format       # Format만 실행
 
-# 또는
-pnpm lint:fix  # fix와 동일
-pnpm format    # format만 실행
+# 테스트
+pnpm test         # 테스트 실행 (watch 모드)
+pnpm test:run     # 테스트 1회 실행
+pnpm test:ui      # UI 모드로 테스트
+pnpm test:coverage # 커버리지 리포트
 ```
 
 ## 📋 Code Style
@@ -121,10 +128,39 @@ pnpm format    # format만 실행
 
 **추천 확장 프로그램**: [Biome](https://marketplace.visualstudio.com/items?itemName=biomejs.biome)
 
+## 🧪 Testing
+
+이 프로젝트는 **Vitest**와 **Testing Library**를 사용합니다.
+
+### 테스트 작성 예시
+
+```tsx
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import App from '@/App';
+
+describe('App', () => {
+  it('renders correctly', () => {
+    render(<App />);
+    expect(screen.getByText(/Hello World/i)).toBeInTheDocument();
+  });
+});
+```
+
+### 테스트 실행
+
+- `pnpm test` - Watch 모드로 실행 (개발 중 권장)
+- `pnpm test:ui` - UI 모드로 실행 (시각적으로 테스트 확인)
+- `pnpm test:run` - 1회 실행 (CI에서 사용)
+- `pnpm test:coverage` - 커버리지 리포트 생성
+
 ## 🏗️ Tech Stack
 
 - [React 19](https://react.dev/)
 - [TypeScript](https://www.typescriptlang.org/)
 - [Vite](https://vitejs.dev/)
 - [Biome](https://biomejs.dev/)
+- [Vitest](https://vitest.dev/)
+- [Testing Library](https://testing-library.com/)
+- [Tailwind CSS](https://tailwindcss.com/)
 - [SWC](https://swc.rs/)
