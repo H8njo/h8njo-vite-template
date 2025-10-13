@@ -218,10 +218,11 @@ export const Primary: Story = {
 ```
 src/
 ├── components/           # 재사용 가능한 컴포넌트
-│   ├── Button.tsx
-│   ├── Button.stories.tsx
-│   ├── Button.test.tsx
-│   └── index.ts
+│   ├── Button/
+│   │   ├── index.tsx           # Button 컴포넌트
+│   │   ├── Button.stories.tsx  # Storybook 스토리
+│   │   └── Button.test.tsx     # 테스트
+│   └── index.ts                # 컴포넌트 export
 ├── lib/                  # 유틸리티 함수
 │   ├── utils.ts
 │   └── utils.test.ts
@@ -231,7 +232,13 @@ src/
 ├── test/
 │   └── setup.ts          # 테스트 전역 설정
 ├── App.tsx               # 메인 앱 컴포넌트
-├── App.stories.tsx       # 앱 스토리
-├── App.test.tsx          # 앱 테스트
 └── main.tsx              # 엔트리 포인트
 ```
+
+### 컴포넌트 구조 규칙
+
+각 컴포넌트는 독립적인 폴더로 관리합니다:
+- `index.tsx` - 컴포넌트 구현
+- `*.stories.tsx` - Storybook 문서화
+- `*.test.tsx` - 단위 테스트
+- 필요시 관련 타입, 상수, 스타일 등을 함께 배치
