@@ -17,9 +17,14 @@ Modern React template with Biome (fast linter & formatter), TypeScript strict mo
 - **Node.js** >= 22.14.0
 - **pnpm** >= 9.0.0
 
+> 💡 **Tip**: If using nvm, run `nvm use` to automatically switch to the correct Node.js version.
+
 ## 🚀 Quick Start
 
 ```bash
+# Switch to the correct Node.js version (if using nvm)
+nvm use
+
 # 의존성 설치
 pnpm install
 
