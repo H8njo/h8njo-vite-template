@@ -11,7 +11,12 @@ Modern React template with Biome (fast linter & formatter), TypeScript strict mo
 - ♿️ **A11y Rules** - 웹 접근성 준수
 - 📝 **Naming Convention** - 코드 일관성 강제
 - 🚀 **Auto Import Sorting** - Import 자동 정렬
-- 🪝 **Husky + lint-staged** - 커밋 시 자동 lint & format
+- 🪝 **Husky Hooks** - Git hooks로 코드 품질 자동화
+  - `pre-commit`: 자동 lint & format
+  - `commit-msg`: 커밋 메시지 검증 (Conventional Commits)
+  - `pre-push`: 푸시 전 빌드 체크
+  - `post-merge`: 머지 후 자동 의존성 설치
+  - `post-checkout`: 브랜치 전환 시 자동 설정
 
 ## 📋 Requirements
 
@@ -78,6 +83,7 @@ pnpm format
 ## 📚 Documentation
 
 - [CODING_CONVENTION.md](./CODING_CONVENTION.md) - 상세한 코딩 규칙
+- [COMMIT_CONVENTION.md](./COMMIT_CONVENTION.md) - 커밋 메시지 규칙
 
 ## 🔧 VSCode Setup
 
