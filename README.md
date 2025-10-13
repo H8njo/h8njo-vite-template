@@ -8,6 +8,7 @@ Modern React template with Biome (fast linter & formatter), TypeScript strict mo
 - ⚛️ **React 19** - Latest React with TypeScript
 - 🎨 **Biome** - Ultra-fast linter & formatter (ESLint + Prettier 대체)
 - 💅 **Tailwind CSS v4** - Utility-first CSS framework
+- 🔗 **Path Alias** - `@/` 경로로 간편한 import
 - 🔒 **TypeScript Strict Mode** - Type safety 최대화
 - ♿️ **A11y Rules** - 웹 접근성 준수
 - 📝 **Naming Convention** - 코드 일관성 강제
@@ -72,6 +73,7 @@ pnpm format    # format만 실행
 - **따옴표**: 싱글 쿼트 (`'`)
 - **세미콜론**: 항상 사용
 - **줄 길이**: 최대 100자
+- **경로**: `@/` alias 사용 (예: `import { cn } from '@/lib/utils'`)
 
 자세한 내용은 [CODING_CONVENTION.md](./CODING_CONVENTION.md)를 참고하세요.
 
