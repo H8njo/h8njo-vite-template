@@ -1,73 +1,86 @@
-# React + TypeScript + Vite
+# React + TypeScript + Vite + Biome
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Modern React template with Biome (fast linter & formatter), TypeScript strict mode, and accessibility rules.
 
-Currently, two official plugins are available:
+## ✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- ⚡️ **Vite** - Fast build tool with HMR
+- ⚛️ **React 19** - Latest React with TypeScript
+- 🎨 **Biome** - Ultra-fast linter & formatter (ESLint + Prettier 대체)
+- 🔒 **TypeScript Strict Mode** - Type safety 최대화
+- ♿️ **A11y Rules** - 웹 접근성 준수
+- 📝 **Naming Convention** - 코드 일관성 강제
+- 🚀 **Auto Import Sorting** - Import 자동 정렬
 
-## React Compiler
+## 🚀 Quick Start
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+```bash
+# 의존성 설치
+pnpm install
 
-## Expanding the ESLint configuration
+# 개발 서버 실행
+pnpm dev
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+# 빌드
+pnpm build
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# 프리뷰
+pnpm preview
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🛠️ Scripts
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+# Lint 체크 (수정 안 함)
+pnpm lint
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Lint 자동 수정
+pnpm lint:fix
+
+# 포맷팅만 실행
+pnpm format
 ```
+
+## 📋 Code Style
+
+- **들여쓰기**: 스페이스 2칸
+- **따옴표**: 싱글 쿼트 (`'`)
+- **세미콜론**: 항상 사용
+- **줄 길이**: 최대 100자
+
+자세한 내용은 [CODING_CONVENTION.md](./CODING_CONVENTION.md)를 참고하세요.
+
+## 🎯 Lint Rules
+
+### ❌ Error
+- 사용하지 않는 변수
+- Hook 규칙 위반
+- `button`에 `type` 누락
+- `img`에 `alt` 누락
+- `==` 사용 (대신 `===`)
+- 네이밍 컨벤션 위반
+
+### ⚠️ Warning
+- useEffect 의존성 누락
+- 키보드 접근성 권장
+
+## 📚 Documentation
+
+- [CODING_CONVENTION.md](./CODING_CONVENTION.md) - 상세한 코딩 규칙
+
+## 🔧 VSCode Setup
+
+이 프로젝트는 VSCode 설정이 포함되어 있습니다:
+- 저장 시 자동 포맷팅
+- Import 자동 정렬
+- Biome 통합
+
+**추천 확장 프로그램**: [Biome](https://marketplace.visualstudio.com/items?itemName=biomejs.biome)
+
+## 🏗️ Tech Stack
+
+- [React 19](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vitejs.dev/)
+- [Biome](https://biomejs.dev/)
+- [SWC](https://swc.rs/)
