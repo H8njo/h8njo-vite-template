@@ -15,6 +15,9 @@ dist-ssr
 # Test coverage
 coverage
 
+# Storybook
+storybook-static
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -26,3 +29,6 @@ coverage
 *.njsproj
 *.sln
 *.sw?
+
+*storybook.log
+storybook-static
