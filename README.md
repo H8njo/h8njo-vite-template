@@ -11,6 +11,7 @@ Modern React template with Biome (fast linter & formatter), TypeScript strict mo
 - ♿️ **A11y Rules** - 웹 접근성 준수
 - 📝 **Naming Convention** - 코드 일관성 강제
 - 🚀 **Auto Import Sorting** - Import 자동 정렬
+- 🪝 **Husky + lint-staged** - 커밋 시 자동 lint & format
 
 ## 📋 Requirements
 
