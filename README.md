@@ -17,6 +17,13 @@ Modern React template with Biome (fast linter & formatter), TypeScript strict mo
   - `pre-push`: 푸시 전 빌드 체크
   - `post-merge`: 머지 후 자동 의존성 설치
   - `post-checkout`: 브랜치 전환 시 자동 설정
+- 🤖 **GitHub Actions** - CI/CD 자동화
+  - PR 자동 lint & build 체크
+  - main 브랜치 보호
+- 📦 **Dependabot** - 의존성 자동 업데이트
+  - 주간 자동 업데이트 PR
+  - 보안 취약점 자동 패치
+- 📋 **Issue/PR 템플릿** - 협업 효율화
 
 ## 📋 Requirements
 
@@ -85,6 +92,22 @@ pnpm format    # format만 실행
 
 - [CODING_CONVENTION.md](./CODING_CONVENTION.md) - 상세한 코딩 규칙
 - [COMMIT_CONVENTION.md](./COMMIT_CONVENTION.md) - 커밋 메시지 규칙
+
+## 🤖 Automation
+
+### GitHub Actions
+- **CI 워크플로우**: Push/PR 시 자동으로 lint & build 체크
+- **자동 실행**: main 브랜치와 모든 PR
+
+### Dependabot
+- **주간 업데이트**: 매주 월요일 오전 9시
+- **자동 그룹핑**: minor/patch 업데이트 그룹화
+- **보안 패치**: 취약점 발견 시 즉시 PR 생성
+
+### Issue & PR Templates
+- **Bug Report**: 버그 리포트 템플릿
+- **Feature Request**: 기능 제안 템플릿
+- **PR Template**: 일관된 PR 형식
 
 ## 🔧 VSCode Setup
 
