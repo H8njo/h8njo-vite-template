@@ -10,6 +10,7 @@ Modern React template with Biome (fast linter & formatter), TypeScript strict mo
 - 💅 **Tailwind CSS v4** - Utility-first CSS framework
 - 🔗 **Path Alias** - `@/` 경로로 간편한 import
 - 🧪 **Vitest** - 빠른 유닛 테스트 (Jest 대체)
+- 📖 **Storybook 9** - 컴포넌트 문서화 & 개발 환경
 - 🔒 **TypeScript Strict Mode** - Type safety 최대화
 - ♿️ **A11y Rules** - 웹 접근성 준수
 - 📝 **Naming Convention** - 코드 일관성 강제
@@ -72,6 +73,10 @@ pnpm test         # 테스트 실행 (watch 모드)
 pnpm test:run     # 테스트 1회 실행
 pnpm test:ui      # UI 모드로 테스트
 pnpm test:coverage # 커버리지 리포트
+
+# Storybook
+pnpm storybook    # Storybook 개발 서버 실행 (포트 6006)
+pnpm build-storybook # Storybook 정적 빌드
 ```
 
 ## 📋 Code Style
@@ -154,6 +159,48 @@ describe('App', () => {
 - `pnpm test:run` - 1회 실행 (CI에서 사용)
 - `pnpm test:coverage` - 커버리지 리포트 생성
 
+## 📖 Storybook
+
+컴포넌트 문서화와 독립적인 개발 환경을 제공합니다.
+
+### Storybook 실행
+
+```bash
+pnpm storybook
+```
+
+브라우저에서 `http://localhost:6006`으로 접속하세요.
+
+### 스토리 작성 예시
+
+```tsx
+import type { Meta, StoryObj } from '@storybook/react';
+import { Button } from './Button';
+
+const meta = {
+  title: 'Components/Button',
+  component: Button,
+  tags: ['autodocs'],
+} satisfies Meta<typeof Button>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Primary: Story = {
+  args: {
+    children: 'Primary Button',
+    variant: 'primary',
+  },
+};
+```
+
+### 포함된 Addons
+
+- **@storybook/addon-docs** - 자동 문서 생성
+- **@storybook/addon-a11y** - 접근성 검사
+- **@storybook/addon-vitest** - Vitest 통합
+- **@chromatic-com/storybook** - 시각적 테스트
+
 ## 🏗️ Tech Stack
 
 - [React 19](https://react.dev/)
@@ -162,5 +209,29 @@ describe('App', () => {
 - [Biome](https://biomejs.dev/)
 - [Vitest](https://vitest.dev/)
 - [Testing Library](https://testing-library.com/)
+- [Storybook 9](https://storybook.js.org/)
 - [Tailwind CSS](https://tailwindcss.com/)
 - [SWC](https://swc.rs/)
+
+## 📁 Project Structure
+
+```
+src/
+├── components/           # 재사용 가능한 컴포넌트
+│   ├── Button.tsx
+│   ├── Button.stories.tsx
+│   ├── Button.test.tsx
+│   └── index.ts
+├── lib/                  # 유틸리티 함수
+│   ├── utils.ts
+│   └── utils.test.ts
+├── assets/
+│   └── styles/
+│       └── base.css      # Tailwind CSS
+├── test/
+│   └── setup.ts          # 테스트 전역 설정
+├── App.tsx               # 메인 앱 컴포넌트
+├── App.stories.tsx       # 앱 스토리
+├── App.test.tsx          # 앱 테스트
+└── main.tsx              # 엔트리 포인트
+```
