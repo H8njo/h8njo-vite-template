@@ -12,6 +12,11 @@ Modern React template with Biome (fast linter & formatter), TypeScript strict mo
 - 📝 **Naming Convention** - 코드 일관성 강제
 - 🚀 **Auto Import Sorting** - Import 자동 정렬
 
+## 📋 Requirements
+
+- **Node.js** >= 22.14.0
+- **pnpm** >= 9.0.0
+
 ## 🚀 Quick Start
 
 ```bash
