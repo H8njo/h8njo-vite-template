@@ -1,15 +1,13 @@
 #!/usr/bin/env node
 
 import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-const packageJson = JSON.parse(
-  readFileSync(join(__dirname, '../package.json'), 'utf-8')
-);
+const packageJson = JSON.parse(readFileSync(join(__dirname, '../package.json'), 'utf-8'));
 
 const requiredVersion = packageJson.engines.node;
 const currentVersion = process.version;
@@ -17,19 +15,19 @@ const currentVersion = process.version;
 function compareVersions(required, current) {
   // Remove 'v' prefix from current version
   current = current.replace('v', '');
-  
+
   // Extract minimum version from required (e.g., ">=22.14.0" -> "22.14.0")
   const minVersion = required.replace(/[><=~^]/g, '').trim();
-  
+
   const [currentMajor, currentMinor, currentPatch] = current.split('.').map(Number);
   const [minMajor, minMinor, minPatch] = minVersion.split('.').map(Number);
-  
+
   if (currentMajor > minMajor) return true;
   if (currentMajor < minMajor) return false;
-  
+
   if (currentMinor > minMinor) return true;
   if (currentMinor < minMinor) return false;
-  
+
   return currentPatch >= minPatch;
 }
 
@@ -52,4 +50,3 @@ if (!compareVersions(requiredVersion, currentVersion)) {
 }
 
 console.log('\x1b[32m%s\x1b[0m', '✅ Node.js version check passed!');
-
