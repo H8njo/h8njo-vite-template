@@ -50,11 +50,12 @@ pnpm preview
 # Lint 체크 (수정 안 함)
 pnpm lint
 
-# Lint 자동 수정
-pnpm lint:fix
+# Lint + Format 자동 수정 (추천! ⭐)
+pnpm fix
 
-# 포맷팅만 실행
-pnpm format
+# 또는
+pnpm lint:fix  # fix와 동일
+pnpm format    # format만 실행
 ```
 
 ## 📋 Code Style
