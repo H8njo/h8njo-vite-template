@@ -7,6 +7,7 @@ Modern React template with Biome (fast linter & formatter), TypeScript strict mo
 - ⚡️ **Vite** - Fast build tool with HMR
 - ⚛️ **React 19** - Latest React with TypeScript
 - 🎨 **Biome** - Ultra-fast linter & formatter (ESLint + Prettier 대체)
+- 💅 **Tailwind CSS v4** - Utility-first CSS framework
 - 🔒 **TypeScript Strict Mode** - Type safety 최대화
 - ♿️ **A11y Rules** - 웹 접근성 준수
 - 📝 **Naming Convention** - 코드 일관성 강제
