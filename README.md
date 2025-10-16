@@ -228,7 +228,8 @@ src/
 │   └── utils.test.ts
 ├── assets/
 │   └── styles/
-│       └── base.css      # Tailwind CSS
+│       ├── reset.css     # CSS Reset (브라우저 기본 스타일 제거)
+│       └── base.css      # Tailwind CSS + 커스텀 스타일
 ├── test/
 │   └── setup.ts          # 테스트 전역 설정
 ├── App.tsx               # 메인 앱 컴포넌트
@@ -242,3 +243,12 @@ src/
 - `*.stories.tsx` - Storybook 문서화
 - `*.test.tsx` - 단위 테스트
 - 필요시 관련 타입, 상수, 스타일 등을 함께 배치
+
+### CSS 구조 규칙
+
+CSS는 다음 순서로 적용됩니다:
+1. **`reset.css`** - 브라우저 기본 스타일 제거 (가장 먼저)
+2. **`base.css`** - Tailwind CSS
+3. **컴포넌트 스타일** - 개별 컴포넌트의 스타일 (마지막)
+
+이 순서를 지켜야 Tailwind CSS와 올바르게 호환됩니다.
